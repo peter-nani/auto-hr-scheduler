@@ -287,16 +287,16 @@ The 04:00 sign-out occurs on the following calendar day.
 
 ---
 
-## Enable 10 PM - 6 AM Shift
+## Enable 9 PM - 6 AM Shift
 
 ```bash
-./shift.sh 10pm
+./shift.sh 9pm
 ```
 
 Schedule:
 
 ```text
-22:00 IST  Sign In
+21:00 IST  Sign In
 06:00 IST  Sign Out
 ```
 
@@ -350,7 +350,7 @@ Possible states:
 1pm
 5pm
 6pm
-10pm
+9pm
 off
 ```
 
@@ -418,10 +418,10 @@ the independent tracker reminder job described above.
 04:00  Sign Out
 ```
 
-## 10 PM - 6 AM Shift
+## 9 PM - 6 AM Shift
 
 ```text
-22:00  Sign In
+21:00  Sign In
 06:00  Sign Out
 ```
 
@@ -450,7 +450,7 @@ then:
 1 PM jobs     → SKIP
 5 PM jobs     → SKIP
 6 PM jobs     → SKIP
-10 PM jobs    → SKIP
+9 PM jobs     → SKIP
 ```
 
 If:
@@ -466,7 +466,7 @@ then:
 1 PM jobs     → EXECUTE
 5 PM jobs     → SKIP
 6 PM jobs     → SKIP
-10 PM jobs    → SKIP
+9 PM jobs     → SKIP
 ```
 
 If:
@@ -482,7 +482,7 @@ then:
 1 PM jobs     → SKIP
 5 PM jobs     → EXECUTE
 6 PM jobs     → SKIP
-10 PM jobs    → SKIP
+9 PM jobs     → SKIP
 ```
 
 If:
@@ -498,13 +498,13 @@ then:
 1 PM jobs     → SKIP
 5 PM jobs     → SKIP
 6 PM jobs     → EXECUTE
-10 PM jobs    → SKIP
+9 PM jobs     → SKIP
 ```
 
 If:
 
 ```text
-active_shift = 10pm
+active_shift = 9pm
 ```
 
 then:
@@ -514,7 +514,7 @@ then:
 1 PM jobs     → SKIP
 5 PM jobs     → SKIP
 6 PM jobs     → SKIP
-10 PM jobs    → EXECUTE
+9 PM jobs     → EXECUTE
 ```
 
 If:
@@ -697,10 +697,10 @@ docker compose up -d
 ./shift.sh 6pm
 ```
 
-### Enable 10 PM - 6 AM
+### Enable 9 PM - 6 AM
 
 ```bash
-./shift.sh 10pm
+./shift.sh 9pm
 ```
 
 ### Disable scheduling
@@ -810,7 +810,7 @@ or:
 or:
 
 ```bash
-./shift.sh 10pm
+./shift.sh 9pm
 ```
 
 or:

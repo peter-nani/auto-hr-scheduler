@@ -23,8 +23,8 @@ describe_shift() {
         6pm)
             DESCRIPTION="6 PM - 4 AM"
             ;;
-        10pm)
-            DESCRIPTION="10 PM - 6 AM"
+        9pm)
+            DESCRIPTION="9 PM - 6 AM"
             ;;
         off)
             DESCRIPTION="OFF"
@@ -41,7 +41,7 @@ print_usage() {
     echo "  $0 1pm"
     echo "  $0 5pm"
     echo "  $0 6pm"
-    echo "  $0 10pm"
+    echo "  $0 9pm"
     echo "  $0 off"
     echo "  $0 status"
 }
@@ -109,7 +109,7 @@ status() {
 
 case "${1:-}" in
 
-    5am|1pm|5pm|6pm|10pm|off)
+    5am|1pm|5pm|6pm|9pm|off)
         set_shift "$1"
         ;;
 
