@@ -153,7 +153,7 @@ docker logs --tail 100 auto-hr-scheduler
 A healthy main scheduler should show:
 
 ```text
-Starting scheduler with 13 jobs
+Starting scheduler with 17 jobs
 ```
 
 ## Tracker Reminder Job
@@ -253,6 +253,23 @@ Schedule:
 
 ---
 
+## Enable 5 PM - 2 AM Shift
+
+```bash
+./shift.sh 5pm
+```
+
+Schedule:
+
+```text
+17:00 IST  Sign In
+02:00 IST  Sign Out
+```
+
+The 02:00 sign-out occurs on the following calendar day.
+
+---
+
 ## Enable 6 PM - 4 AM Shift
 
 ```bash
@@ -267,6 +284,23 @@ Schedule:
 ```
 
 The 04:00 sign-out occurs on the following calendar day.
+
+---
+
+## Enable 10 PM - 6 AM Shift
+
+```bash
+./shift.sh 10pm
+```
+
+Schedule:
+
+```text
+22:00 IST  Sign In
+06:00 IST  Sign Out
+```
+
+The 06:00 sign-out occurs on the following calendar day.
 
 ---
 
@@ -314,7 +348,9 @@ Possible states:
 ```text
 5am
 1pm
+5pm
 6pm
+10pm
 off
 ```
 
@@ -346,7 +382,7 @@ Both should return the same value.
 
 # Scheduler Jobs
 
-Ofelia contains 13 jobs: 11 HR jobs, the independent monitor-support job, and
+Ofelia contains 17 jobs: 15 HR jobs, the independent monitor-support job, and
 the independent tracker reminder job described above.
 
 ## 5 AM Shift
@@ -368,11 +404,25 @@ the independent tracker reminder job described above.
 22:25  Sign Out
 ```
 
+## 5 PM - 2 AM Shift
+
+```text
+17:00  Sign In
+02:00  Sign Out
+```
+
 ## 6 PM - 4 AM Shift
 
 ```text
 18:00  Sign In
 04:00  Sign Out
+```
+
+## 10 PM - 6 AM Shift
+
+```text
+22:00  Sign In
+06:00  Sign Out
 ```
 
 All times are IST.
@@ -385,7 +435,7 @@ not depend on the active HR shift.
 
 # How Shift Selection Works
 
-All 13 jobs remain registered with the main Ofelia scheduler.
+All 17 jobs remain registered with the main Ofelia scheduler.
 
 For example, if:
 
@@ -398,7 +448,9 @@ then:
 ```text
 5 AM jobs     → EXECUTE
 1 PM jobs     → SKIP
+5 PM jobs     → SKIP
 6 PM jobs     → SKIP
+10 PM jobs    → SKIP
 ```
 
 If:
@@ -412,7 +464,25 @@ then:
 ```text
 5 AM jobs     → SKIP
 1 PM jobs     → EXECUTE
+5 PM jobs     → SKIP
 6 PM jobs     → SKIP
+10 PM jobs    → SKIP
+```
+
+If:
+
+```text
+active_shift = 5pm
+```
+
+then:
+
+```text
+5 AM jobs     → SKIP
+1 PM jobs     → SKIP
+5 PM jobs     → EXECUTE
+6 PM jobs     → SKIP
+10 PM jobs    → SKIP
 ```
 
 If:
@@ -426,7 +496,25 @@ then:
 ```text
 5 AM jobs     → SKIP
 1 PM jobs     → SKIP
+5 PM jobs     → SKIP
 6 PM jobs     → EXECUTE
+10 PM jobs    → SKIP
+```
+
+If:
+
+```text
+active_shift = 10pm
+```
+
+then:
+
+```text
+5 AM jobs     → SKIP
+1 PM jobs     → SKIP
+5 PM jobs     → SKIP
+6 PM jobs     → SKIP
+10 PM jobs    → EXECUTE
 ```
 
 If:
@@ -597,10 +685,22 @@ docker compose up -d
 ./shift.sh 1pm
 ```
 
+### Enable 5 PM - 2 AM
+
+```bash
+./shift.sh 5pm
+```
+
 ### Enable 6 PM - 4 AM
 
 ```bash
 ./shift.sh 6pm
+```
+
+### Enable 10 PM - 6 AM
+
+```bash
+./shift.sh 10pm
 ```
 
 ### Disable scheduling
@@ -698,7 +798,19 @@ or:
 or:
 
 ```bash
+./shift.sh 5pm
+```
+
+or:
+
+```bash
 ./shift.sh 6pm
+```
+
+or:
+
+```bash
+./shift.sh 10pm
 ```
 
 or:

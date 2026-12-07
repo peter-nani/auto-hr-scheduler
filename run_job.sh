@@ -48,8 +48,16 @@ case "$JOB_NAME" in
         REQUIRED_SHIFT="1pm"
         ;;
 
+    5pm-*)
+        REQUIRED_SHIFT="5pm"
+        ;;
+
     6pm-*)
         REQUIRED_SHIFT="6pm"
+        ;;
+
+    10pm-*)
+        REQUIRED_SHIFT="10pm"
         ;;
 
     *)

@@ -9,41 +9,54 @@ STATE_FILE="$STATE_DIR/active_shift"
 
 mkdir -p "$STATE_DIR"
 
+describe_shift() {
+    case "$1" in
+        5am)
+            DESCRIPTION="5 AM - 2 PM"
+            ;;
+        1pm)
+            DESCRIPTION="1 PM shift"
+            ;;
+        5pm)
+            DESCRIPTION="5 PM - 2 AM"
+            ;;
+        6pm)
+            DESCRIPTION="6 PM - 4 AM"
+            ;;
+        10pm)
+            DESCRIPTION="10 PM - 6 AM"
+            ;;
+        off)
+            DESCRIPTION="OFF"
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+}
+
+print_usage() {
+    echo "Usage:"
+    echo "  $0 5am"
+    echo "  $0 1pm"
+    echo "  $0 5pm"
+    echo "  $0 6pm"
+    echo "  $0 10pm"
+    echo "  $0 off"
+    echo "  $0 status"
+}
+
 set_shift() {
 
     local SHIFT="$1"
 
-    case "$SHIFT" in
-
-        5am)
-            DESCRIPTION="5 AM - 2 PM"
-            ;;
-
-        1pm)
-            DESCRIPTION="1 PM shift"
-            ;;
-
-        6pm)
-            DESCRIPTION="6 PM - 4 AM"
-            ;;
-
-        off)
-            DESCRIPTION="OFF"
-            ;;
-
-        *)
-            echo
-            echo "Invalid shift: $SHIFT"
-            echo
-            echo "Usage:"
-            echo "  $0 5am"
-            echo "  $0 1pm"
-            echo "  $0 6pm"
-            echo "  $0 off"
-            echo "  $0 status"
-            exit 1
-            ;;
-    esac
+    if ! describe_shift "$SHIFT"; then
+        echo
+        echo "Invalid shift: $SHIFT"
+        echo
+        print_usage
+        exit 1
+    fi
 
     # Atomic state update.
     echo "$SHIFT" > "${STATE_FILE}.tmp"
@@ -74,28 +87,9 @@ status() {
 
         ACTIVE_SHIFT="$(cat "$STATE_FILE")"
 
-        case "$ACTIVE_SHIFT" in
-
-            5am)
-                DESCRIPTION="5 AM - 2 PM"
-                ;;
-
-            1pm)
-                DESCRIPTION="1 PM shift"
-                ;;
-
-            6pm)
-                DESCRIPTION="6 PM - 4 AM"
-                ;;
-
-            off)
-                DESCRIPTION="OFF"
-                ;;
-
-            *)
-                DESCRIPTION="UNKNOWN"
-                ;;
-        esac
+        if ! describe_shift "$ACTIVE_SHIFT"; then
+            DESCRIPTION="UNKNOWN"
+        fi
 
         if [ "$ACTIVE_SHIFT" = "off" ]; then
             STATUS="OFF"
@@ -115,20 +109,8 @@ status() {
 
 case "${1:-}" in
 
-    5am)
-        set_shift 5am
-        ;;
-
-    1pm)
-        set_shift 1pm
-        ;;
-
-    6pm)
-        set_shift 6pm
-        ;;
-
-    off)
-        set_shift off
+    5am|1pm|5pm|6pm|10pm|off)
+        set_shift "$1"
         ;;
 
     status)
@@ -137,13 +119,7 @@ case "${1:-}" in
 
     *)
         echo
-        echo "Usage:"
-        echo
-        echo "  $0 5am"
-        echo "  $0 1pm"
-        echo "  $0 6pm"
-        echo "  $0 off"
-        echo "  $0 status"
+        print_usage
         echo
         exit 1
         ;;
